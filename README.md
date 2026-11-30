@@ -15,22 +15,25 @@ See it live on [taylor.fyi/live](https://taylor.fyi/live). (The picture above sh
 
 ## How to use it
 
-1. **Put it on Cloudflare.** Click this button and sign in to Cloudflare and GitHub when it asks:
+1. **Click this button,** sign in to Cloudflare, and pick your account:
 
    [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/gtmcknight/beamsite)
 
-   It makes your own copy on GitHub and puts your globe online. At the end it shows your globe's address, like `beamsite.yourname.workers.dev`. To find it again later, go to the [Cloudflare dashboard](https://dash.cloudflare.com), then Workers & Pages, then beamsite.
+2. **Fill in the setup page:**
 
-2. **Tell it your site.** On GitHub, open your copy (named beamsite) and open the file `wrangler.jsonc`. Click the pencil to edit it, and change `example.com` to your site in these two lines:
+   <img src="docs/setup.png" alt="Cloudflare's setup page: Git account, Project name, SITE_NAME, SITE_URL" width="480">
 
-   ```
-   "SITE_NAME": "yoursite.com",
-   "SITE_URL": "https://yoursite.com",
-   ```
+   - **Git account:** click **New GitHub connection** and allow it. Cloudflare keeps your own copy of Beamsite there.
+   - **Project name:** leave it as `beamsite`. It becomes your globe's address.
+   - **SITE_NAME:** your site's name, like `yoursite.com`.
+   - **SITE_URL:** your site's address, like `https://yoursite.com`. Only its pages are counted.
+   - **Everything below:** leave it. (It's where the beams start, and when "today" starts. See [Optional settings](#optional-settings).)
 
-   Click **Commit changes**. Cloudflare puts the change online within a couple of minutes. Until then, the globe says "Not set up yet".
+   Click **Deploy** and wait a minute or two.
 
-3. **Add one line to every page of your site.** Use your globe's address from step 1:
+3. **Copy your globe's address** from the page Cloudflare shows next, like `beamsite.yourname.workers.dev`. To find it again later, go to the [Cloudflare dashboard](https://dash.cloudflare.com), then Workers & Pages, then beamsite.
+
+4. **Add one line to every page of your site,** with your globe's address in it:
 
    ```html
    <script async src="https://beamsite.yourname.workers.dev/hit.js"></script>
@@ -53,14 +56,14 @@ Put github.com/gtmcknight/beamsite on my Cloudflare account for my site, yoursit
 
 ## If the globe stays empty
 
-- **It says "Not set up yet":** do step 2, then wait a couple of minutes.
-- **The address in step 2 doesn't match your site:** use the address your browser shows for your site. With or without `www.` both work.
+- **It says "Not set up yet":** SITE_URL is still `example.com`. Change it as in [Optional settings](#optional-settings), then wait a couple of minutes.
+- **SITE_URL doesn't match your site:** use the address your browser shows for your site. With or without `www.` both work.
 - **The line isn't on the page:** open your site, view the page source, and look for `hit.js`.
 - **You're blocking it:** some ad blockers block scripts like this one. Try another browser.
 
 ## Optional settings
 
-These are also in `wrangler.jsonc`, and are edited the same way as step 2:
+To change any setting later: on GitHub, open your copy of Beamsite, open the file `wrangler.jsonc`, click the pencil, change the value, and click **Commit changes**. Cloudflare puts the change online within a couple of minutes.
 
 - `HOME_LAT`, `HOME_LON`: where every beam starts. It's Brooklyn unless you change it. To find a place's numbers in Google Maps, right-click it and click the numbers at the top of the menu to copy them.
 - `TIME_ZONE`: when "today" starts, like `Europe/London`. The default is `America/New_York`.
