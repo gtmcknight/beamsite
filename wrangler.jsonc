@@ -9,11 +9,11 @@
   "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
   "vars": {
-    // your site, as the page names it and links to it
+    // your site: its name, as the page shows it, and its address (only its pages can report views)
     "SITE_NAME": "example.com",
     "SITE_URL": "https://example.com",
-    // the pages allowed to report views (your site's address; more than one: separate them with spaces)
-    "ALLOWED_ORIGINS": "https://example.com",
+    // more sites allowed to report views, if any (their addresses, with spaces between)
+    "ALLOWED_ORIGINS": "",
     // where every beam starts (you, or your site's home), in degrees
     "HOME_LAT": "40.68",
     "HOME_LON": "-73.94",

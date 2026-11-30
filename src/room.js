@@ -31,6 +31,9 @@ export class Room extends DurableObject {
     this.sql.exec('CREATE INDEX IF NOT EXISTS views_t ON views (t)');
     this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
     this.sql.exec('CREATE TABLE IF NOT EXISTS salt (v TEXT NOT NULL)');
+    // (today's count and countries, kept as one row so a room that wakes doesn't count the day's views again: on the
+    // free plan, reading every row of the day each time it woke would use up its reads)
+    this.sql.exec('CREATE TABLE IF NOT EXISTS today (day INTEGER NOT NULL, n INTEGER NOT NULL, cc TEXT NOT NULL)');
     this.salt = this.sql.exec('SELECT v FROM salt').toArray()[0]?.v;
     if (!this.salt) { this.salt = crypto.randomUUID(); this.sql.exec('INSERT INTO salt VALUES (?)', this.salt); }
     this.out = [];
@@ -80,16 +83,20 @@ export class Room extends DurableObject {
     if (now - (this.prunedAt || 0) > 600000) { this.prunedAt = now; this.sql.exec('DELETE FROM views WHERE t < ?', now - KEEP); }
   }
 
-  // today's views and countries, in your time zone (counted from the table when the day turns or the room wakes, then kept)
+  // today's views and countries, in your time zone (read back from their row when the room wakes; a new day starts at 0)
   today(now, row) {
     const start = dayStart(now, this.zone);
     if (this.day !== start) {
+      const kept = this.sql.exec('SELECT day, n, cc FROM today').toArray()[0];
       this.day = start;
-      this.count = this.sql.exec('SELECT count(*) AS n FROM views WHERE t >= ?', start).one().n;
-      this.countries = new Map(this.sql.exec("SELECT cc, count(*) AS n FROM views WHERE t >= ? AND cc != '' GROUP BY cc", start).raw().toArray());
-    } else if (row) {
+      this.count = kept?.day === start ? kept.n : 0;
+      this.countries = new Map(kept?.day === start ? JSON.parse(kept.cc) : []);
+      if (!kept) this.sql.exec('INSERT INTO today VALUES (?, 0, ?)', start, '[]');
+    }
+    if (row) {
       this.count++;
       if (row[4]) this.countries.set(row[4], (this.countries.get(row[4]) || 0) + 1);
+      this.sql.exec('UPDATE today SET day = ?, n = ?, cc = ?', start, this.count, JSON.stringify([...this.countries]));
     }
     return { day: start, today: this.count, countries: this.countries.size };
   }

@@ -14,8 +14,8 @@
   "cloudflare": {
     "bindings": {
       "SITE_NAME": { "description": "Your site's name, as the globe shows it (example.com)." },
-      "SITE_URL": { "description": "Your site's address, for the link under the globe." },
-      "ALLOWED_ORIGINS": { "description": "Your site's address again: only its pages can report views. Several: separate them with spaces." },
+      "SITE_URL": { "description": "Your site's address. Only its pages can report views, and the globe links to it." },
+      "ALLOWED_ORIGINS": { "description": "More sites allowed to report views, if any (addresses, with spaces between)." },
       "HOME_LAT": { "description": "Where every beam starts: its latitude (40.68 is Brooklyn)." },
       "HOME_LON": { "description": "And its longitude (-73.94 is Brooklyn)." },
       "TIME_ZONE": { "description": "When today starts, as a time zone (America/New_York)." }

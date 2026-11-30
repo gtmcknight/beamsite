@@ -16,6 +16,8 @@ const CFG = await fetch('api/config').then((r) => (r.ok ? r.json() : {})).catch(
 const SITE = CFG.site || location.hostname, SITE_URL = CFG.url || '/';
 document.getElementById('site').textContent = SITE;
 { const a = document.querySelector('#cta a'); a.href = SITE_URL; a.textContent = `Open ${SITE}`; }
+// (not set up yet: its site is still example.com, so no page can report a visit. The foot of the column says what to do)
+if (CFG.setup) document.getElementById('cta').textContent = 'Not set up yet: put your site’s address in wrangler.jsonc (see the README’s step 2).';
 performance.mark('live:start');
 // Images are decoded off the page's thread (createImageBitmap), so a big one never stalls the page or a frame: flipped
 // and left unconverted here the way three.js would have uploaded them. Chromium only, where it's been checked; the
@@ -1058,9 +1060,8 @@ let myVisit = null, snap = false;
 function youLanded(v) {
   if (!v.n) return;
   myVisit = { n: v.n.toLocaleString('en-US'), city: placeName(v[3], v[4], true), blob: null };
-  cta.innerHTML = '<span></span> <button type="button" id="share">Share</button>';
+  cta.innerHTML = '<span></span>'; // (Share comes in once its picture is made, a moment after)
   cta.firstChild.textContent = `You're visit ${myVisit.n} today.`;
-  cta.lastChild.onclick = share;
   setTimeout(() => { snap = true; }, 900);
 }
 function card() {
@@ -1071,22 +1072,31 @@ function card() {
   shade(0, h * 0.32, 0.6); shade(h, h - pad * 3, 0.55);
   g.fillStyle = '#fff'; g.textBaseline = 'top'; g.font = `700 ${Math.round(w * 0.06)}px ${sans}`;
   g.fillText(`Visit ${myVisit.n} today`, pad, pad);
-  g.textBaseline = 'bottom'; g.font = `500 ${Math.round(w * 0.019)}px ${sans}`; g.fillStyle = 'rgba(255,255,255,.85)';
+  g.textBaseline = 'bottom'; g.font = `500 ${Math.round(w * 0.024)}px ${sans}`; // (about 12px where 𝕏 shows it, 516 wide) g.fillStyle = 'rgba(255,255,255,.85)';
   g.fillText(`${location.host}${location.pathname.replace(/\/$/, '')} · Photo: ${shot.credit}, changed`, pad, h - pad * 0.8);
-  const it = myVisit; c.toBlob((b) => { it.blob = b; }, 'image/png');
+  const it = myVisit;
+  c.toBlob((b) => {
+    it.blob = b;
+    if (!b || it !== myVisit || cta.querySelector('#share')) return;
+    const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'share'; btn.textContent = 'Share'; btn.onclick = share;
+    cta.append(' ', btn);
+  }, 'image/png');
 }
 async function share() {
   if (!myVisit?.blob) return;
-  const text = `I was visit ${myVisit.n} to ${SITE} today, from ${myVisit.city}.`, url = location.origin + location.pathname, said = cta.firstChild;
+  const text = `I was visit ${myVisit.n} to ${SITE} today, from ${myVisit.city}.`, url = location.origin + location.pathname;
   const file = new File([myVisit.blob], `visit-${myVisit.n.replace(/,/g, '')}.png`, { type: 'image/png' });
   // (a phone: its own share sheet, picture and words together)
   if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], text: `${text} ${url}` }); } catch { /* closed */ } return; }
-  // (a computer: the picture on the clipboard, and a post on 𝕏 with the words, to paste it into)
+  // (a computer: the picture on the clipboard, or saved if that isn't allowed, then a link to a post on 𝕏 with the words,
+  // to paste it into: a link the visitor clicks, which no browser blocks)
   let copied = false;
   try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': myVisit.blob })]); copied = true; } catch { /* not allowed here */ }
   if (!copied) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
-  window.open(`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank', 'noopener');
-  said.textContent = copied ? 'Picture copied. Paste it into your post.' : 'Picture saved. Add it to your post.';
+  cta.innerHTML = '<span></span> <a target="_blank" rel="noopener"></a>';
+  cta.firstChild.textContent = copied ? 'Picture copied.' : 'Picture saved.';
+  cta.lastChild.href = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+  cta.lastChild.textContent = 'Post it on 𝕏';
 }
 function take(views, live, mine, mineN) {
   let first = null;
