@@ -107,4 +107,4 @@ To run it on your own computer: `npm install`, then `npm run dev`, then open `ht
 
 The code is MIT (see `LICENSE`). The photos, flags and coastlines keep their own licences, listed in [`CREDITS.md`](CREDITS.md). If you share a picture from it, keep the photo's credit on it. The Share button does this for you.
 
-Made by [Taylor McKnight](https://taylor.fyi) for [taylor.fyi/live](https://taylor.fyi/live). Inspired by Shopify's live [Black Friday Cyber Monday globe](https://bfcm.shopify.com). Beamsite shares no code, art or data with it.
+Made by [Taylor McKnight](https://taylor.fyi) for [taylor.fyi/live](https://taylor.fyi/live). Inspired by Shopify's live [Black Friday Cyber Monday globe](https://bfcm.shopify.com), which they put on the real Sphere for Black Friday. Beamsite shares no code, art or data with it.

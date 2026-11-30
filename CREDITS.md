@@ -20,7 +20,7 @@ All four are from Wikimedia Commons, and all are changed: cropped, the light gra
 
 ## The idea
 
-A live globe of what's happening right now comes from Shopify's [Black Friday Cyber Monday globe](https://bfcm.shopify.com). Beamsite was written from scratch and shares no code, art or data with it.
+A live globe of what's happening right now, on the Sphere, comes from Shopify's [Black Friday Cyber Monday globe](https://bfcm.shopify.com), which they put on the real Sphere for Black Friday. Beamsite was written from scratch and shares no code, art or data with it.
 
 ## Others
 
