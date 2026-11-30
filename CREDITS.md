@@ -18,6 +18,10 @@ All four are from Wikimedia Commons, and all are changed: cropped, the light gra
 - **The globe page** credits every photo in its About box.
 - **The Share picture** carries the credit of the photo it was made from.
 
+## The idea
+
+A live globe of what's happening right now comes from Shopify's [Black Friday Cyber Monday globe](https://bfcm.shopify.com). Beamsite was written from scratch and shares no code, art or data with it.
+
 ## Others
 
 - **Flags** (`public/flags`): [flag-icons](https://github.com/lipis/flag-icons), MIT. Its licence is in `public/flags/LICENSE.txt`.
