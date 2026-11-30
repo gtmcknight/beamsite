@@ -1,4 +1,4 @@
-// Every visit: every page view on your site, as a beam out of your home to the visitor, on a globe drawn onto real
+// Beamsite: every page view on your site, as a beam out of your home to the visitor, on a globe drawn onto real
 // photos of the Sphere in Las Vegas so it looks like it's playing there (it isn't really there). From taylor.fyi/live. The light follows the sun in Las Vegas:
 // day photos by day, night photos by night, dusk in between.
 //
@@ -1182,23 +1182,48 @@ function connect() {
 
 // a made-up stream of visitors for looking at this locally (?demo): never on unless asked, and it says DEMO on screen
 function demo() {
-  const C = [[40.7, -74, 'New York', 'US', 9], [34.05, -118.24, 'Los Angeles', 'US', 6], [41.88, -87.63, 'Chicago', 'US', 4], [37.77, -122.42, 'San Francisco', 'US', 4], [30.27, -97.74, 'Austin', 'US', 3], [47.61, -122.33, 'Seattle', 'US', 3], [25.76, -80.19, 'Miami', 'US', 3], [43.65, -79.38, 'Toronto', 'CA', 3], [51.51, -0.13, 'London', 'GB', 4], [48.86, 2.35, 'Paris', 'FR', 2], [52.52, 13.4, 'Berlin', 'DE', 2], [35.68, 139.69, 'Tokyo', 'JP', 2], [-33.87, 151.21, 'Sydney', 'AU', 1], [19.43, -99.13, 'Mexico City', 'MX', 2], [-23.55, -46.63, 'São Paulo', 'BR', 2], [1.35, 103.82, 'Singapore', 'SG', 1], [28.61, 77.21, 'Delhi', 'IN', 1], [39.74, -104.99, 'Denver', 'US', 2], [33.75, -84.39, 'Atlanta', 'US', 2], [42.36, -71.06, 'Boston', 'US', 2], [53.35, -6.26, 'Dublin', 'IE', 1], [37.57, 126.98, 'Seoul', 'KR', 1], [6.52, 3.38, 'Lagos', 'NG', 1], [60.17, 24.94, 'Helsinki', 'FI', 1]];
+  // (made-up visits from cities people visit sites from, about as often as they do)
+  const C = [
+    [40.7, -74, 'New York', 'US', 10], [34.05, -118.24, 'Los Angeles', 'US', 7], [41.88, -87.63, 'Chicago', 'US', 5], [37.77, -122.42, 'San Francisco', 'US', 5],
+    [29.76, -95.37, 'Houston', 'US', 3], [33.45, -112.07, 'Phoenix', 'US', 3], [39.95, -75.17, 'Philadelphia', 'US', 3], [32.72, -117.16, 'San Diego', 'US', 2],
+    [32.78, -96.8, 'Dallas', 'US', 3], [30.27, -97.74, 'Austin', 'US', 3], [47.61, -122.33, 'Seattle', 'US', 4], [39.74, -104.99, 'Denver', 'US', 3],
+    [42.36, -71.06, 'Boston', 'US', 4], [33.75, -84.39, 'Atlanta', 'US', 3], [25.76, -80.19, 'Miami', 'US', 3], [38.9, -77.04, 'Washington', 'US', 3],
+    [44.98, -93.27, 'Minneapolis', 'US', 2], [45.52, -122.68, 'Portland', 'US', 2], [36.17, -115.14, 'Las Vegas', 'US', 1], [36.16, -86.78, 'Nashville', 'US', 2],
+    [42.33, -83.05, 'Detroit', 'US', 1], [40.76, -111.89, 'Salt Lake City', 'US', 1], [39.1, -94.58, 'Kansas City', 'US', 1], [35.23, -80.84, 'Charlotte', 'US', 1],
+    [39.96, -83, 'Columbus', 'US', 1], [39.77, -86.16, 'Indianapolis', 'US', 1], [38.63, -90.2, 'St. Louis', 'US', 1], [40.44, -80, 'Pittsburgh', 'US', 1],
+    [35.78, -78.64, 'Raleigh', 'US', 1], [28.54, -81.38, 'Orlando', 'US', 1], [27.95, -82.46, 'Tampa', 'US', 1], [29.95, -90.07, 'New Orleans', 'US', 1],
+    [38.58, -121.49, 'Sacramento', 'US', 1], [39.29, -76.61, 'Baltimore', 'US', 1], [41.5, -81.69, 'Cleveland', 'US', 1], [43.04, -87.91, 'Milwaukee', 'US', 1],
+    [35.08, -106.65, 'Albuquerque', 'US', 1], [21.31, -157.86, 'Honolulu', 'US', 1], [43.07, -89.4, 'Madison', 'US', 1], [41.26, -95.93, 'Omaha', 'US', 1],
+    [43.65, -79.38, 'Toronto', 'CA', 3], [45.5, -73.57, 'Montreal', 'CA', 1], [49.28, -123.12, 'Vancouver', 'CA', 2], [51.05, -114.07, 'Calgary', 'CA', 1],
+    [19.43, -99.13, 'Mexico City', 'MX', 2], [20.67, -103.35, 'Guadalajara', 'MX', 1], [-23.55, -46.63, 'São Paulo', 'BR', 2], [-22.91, -43.17, 'Rio de Janeiro', 'BR', 1],
+    [-34.6, -58.38, 'Buenos Aires', 'AR', 1], [4.71, -74.07, 'Bogotá', 'CO', 1], [-12.05, -77.04, 'Lima', 'PE', 1], [-33.45, -70.67, 'Santiago', 'CL', 1],
+    [51.51, -0.13, 'London', 'GB', 5], [53.48, -2.24, 'Manchester', 'GB', 1], [53.35, -6.26, 'Dublin', 'IE', 1], [48.86, 2.35, 'Paris', 'FR', 3],
+    [52.52, 13.4, 'Berlin', 'DE', 3], [48.14, 11.58, 'Munich', 'DE', 1], [53.55, 9.99, 'Hamburg', 'DE', 1], [52.37, 4.9, 'Amsterdam', 'NL', 2],
+    [40.42, -3.7, 'Madrid', 'ES', 1], [41.39, 2.17, 'Barcelona', 'ES', 1], [38.72, -9.14, 'Lisbon', 'PT', 1], [41.9, 12.5, 'Rome', 'IT', 1],
+    [45.46, 9.19, 'Milan', 'IT', 1], [47.37, 8.54, 'Zurich', 'CH', 1], [48.21, 16.37, 'Vienna', 'AT', 1], [59.33, 18.07, 'Stockholm', 'SE', 1],
+    [55.68, 12.57, 'Copenhagen', 'DK', 1], [60.17, 24.94, 'Helsinki', 'FI', 1], [52.23, 21.01, 'Warsaw', 'PL', 1], [41.01, 28.98, 'Istanbul', 'TR', 1],
+    [6.52, 3.38, 'Lagos', 'NG', 1], [-1.29, 36.82, 'Nairobi', 'KE', 1], [-26.2, 28.05, 'Johannesburg', 'ZA', 1], [25.2, 55.27, 'Dubai', 'AE', 1],
+    [28.61, 77.21, 'Delhi', 'IN', 2], [19.08, 72.88, 'Mumbai', 'IN', 1], [12.97, 77.59, 'Bangalore', 'IN', 2], [1.35, 103.82, 'Singapore', 'SG', 2],
+    [-6.21, 106.85, 'Jakarta', 'ID', 1], [14.6, 120.98, 'Manila', 'PH', 1], [13.76, 100.5, 'Bangkok', 'TH', 1], [22.32, 114.17, 'Hong Kong', 'HK', 1],
+    [37.57, 126.98, 'Seoul', 'KR', 2], [35.68, 139.69, 'Tokyo', 'JP', 3], [25.03, 121.57, 'Taipei', 'TW', 1], [-33.87, 151.21, 'Sydney', 'AU', 2],
+    [-37.81, 144.96, 'Melbourne', 'AU', 1], [-36.85, 174.76, 'Auckland', 'NZ', 1],
+  ];
   const pages = ['home', 'home', 'home', 'blog', 'blog', 'about', 'pricing', 'docs', 'docs', 'changelog'];
-  const tot = C.reduce((a, c) => a + c[4], 0), one = (t) => { let r = Math.random() * tot, c = C[0]; for (c of C) { r -= c[4]; if (r < 0) break; } return [t, c[0] + (Math.random() - 0.5) * 2, c[1] + (Math.random() - 0.5) * 2, c[2], c[3], pages[(Math.random() * pages.length) | 0]]; };
+  const tot = C.reduce((a, c) => a + c[4], 0), one = (t) => { let r = Math.random() * tot, c = C[0]; for (c of C) { r -= c[4]; if (r < 0) break; } return [t, c[0] + (Math.random() - 0.5) * 0.4, c[1] + (Math.random() - 0.5) * 0.5, c[2], c[3], pages[(Math.random() * pages.length) | 0]]; };
   const now = Date.now(), views = []; for (let i = 600; i > 0; i--) views.push(one(now - i * 1500));
   let n = 41962;
   const byCc = new Map(); for (const c of C) byCc.set(c[3], (byCc.get(c[3]) || 0) + c[4]);
   for (const [cc, w] of byCc) byCc.set(cc, Math.round((w / tot) * n));
   const flags = () => [...byCc].sort((a, b) => b[1] - a[1]);
   if (P.has('take')) setTimeout(() => takeover(42000), 4000);
-  // (a day of places: each visit somewhere round its city, more in the middle)
-  const day = new Map();
-  for (let i = 0; i < 9000; i++) { const v = one(now), sp = Math.random() < 0.7 ? 0.25 : 1.6, la = Math.round((v[1] + (Math.random() - 0.5) * sp) * 10) / 10, lo = Math.round((v[2] + (Math.random() - 0.5) * sp * 1.3) * 10) / 10, k = `${la},${lo}`; day.set(k, [la, lo, (day.get(k)?.[2] || 0) + 1]); }
+  // (a day of places: most visits in a city's middle, the rest out round it, as far as its suburbs and the towns near it)
+  const day = new Map(), near = () => (Math.random() + Math.random() + Math.random() - 1.5) * (Math.random() < 0.6 ? 0.25 : 1.6);
+  for (let i = 0; i < 9000; i++) { const v = one(now), c = C.find((x) => x[2] === v[3]), la = Math.round((c[0] + near()) * 10) / 10, lo = Math.round((c[1] + near() * 1.3) * 10) / 10, k = `${la},${lo}`; day.set(k, [la, lo, (day.get(k)?.[2] || 0) + 1]); }
   // (and the viewer's own: they've just opened the page from somewhere far off)
   const me = C.filter((c) => c[3] !== 'US')[(Math.random() * 12) | 0];
   views.push([now - 300, me[0], me[1], me[2], me[3], 'live']);
   hello({ now, today: n, countries: 57, flags: flags(), views, places: [...day.values()].sort((a, b) => b[2] - a[2]), mine: [views.length - 1], mineN: [n] });
-  setInterval(() => { const b = []; for (let i = 0, k = (Math.random() * 3) | 0; i < k; i++) b.push(one(Date.now())); if (b.length) { n += b.length; for (const v of b) byCc.set(v[4], byCc.get(v[4]) + 1); take(b, true); counts({ today: n, countries: 57, flags: flags() }); } }, 700);
+  setInterval(() => { const b = []; for (let i = 0, k = Math.random() < 0.55 ? 1 : 0; i < k; i++) b.push(one(Date.now())); if (b.length) { n += b.length; for (const v of b) byCc.set(v[4], byCc.get(v[4]) + 1); take(b, true); counts({ today: n, countries: 57, flags: flags() }); } }, 2500); // (about a real small site's pace)
 }
 
 // ---------------------------------------------------------------- draw

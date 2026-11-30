@@ -1,10 +1,10 @@
-# Every visit
+# Beamsite
 
 Every visit to your site, live: a beam out to each visitor's city, on a globe on the Las Vegas Sphere. Each visitor sees their own beam land, which of the day's visits they were, and a picture of it to share.
 
 It's free, and your site needs one line added.
 
-![Every visit, here with made-up sample visits](docs/screenshot.jpg)
+![Beamsite, here with made-up sample visits](docs/screenshot.jpg)
 
 See it live on [taylor.fyi/live](https://taylor.fyi/live). (The picture above shows made-up sample visits.)
 
@@ -17,11 +17,11 @@ See it live on [taylor.fyi/live](https://taylor.fyi/live). (The picture above sh
 
 1. **Put it on Cloudflare.** Click this button and sign in to Cloudflare and GitHub when it asks:
 
-   [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/gtmcknight/every-visit)
+   [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/gtmcknight/beamsite)
 
-   It makes your own copy on GitHub and puts your globe online. At the end it shows your globe's address, like `every-visit.yourname.workers.dev`. To find it again later, go to the [Cloudflare dashboard](https://dash.cloudflare.com), then Workers & Pages, then every-visit.
+   It makes your own copy on GitHub and puts your globe online. At the end it shows your globe's address, like `beamsite.yourname.workers.dev`. To find it again later, go to the [Cloudflare dashboard](https://dash.cloudflare.com), then Workers & Pages, then beamsite.
 
-2. **Tell it your site.** On GitHub, open your copy (named every-visit) and open the file `wrangler.jsonc`. Click the pencil to edit it, and change `example.com` to your site in these two lines:
+2. **Tell it your site.** On GitHub, open your copy (named beamsite) and open the file `wrangler.jsonc`. Click the pencil to edit it, and change `example.com` to your site in these two lines:
 
    ```
    "SITE_NAME": "yoursite.com",
@@ -33,7 +33,7 @@ See it live on [taylor.fyi/live](https://taylor.fyi/live). (The picture above sh
 3. **Add one line to every page of your site.** Use your globe's address from step 1:
 
    ```html
-   <script async src="https://every-visit.yourname.workers.dev/hit.js"></script>
+   <script async src="https://beamsite.yourname.workers.dev/hit.js"></script>
    ```
 
    - **Squarespace:** Settings, then Advanced, then Code Injection, then Footer.
@@ -48,7 +48,7 @@ Now open your site in one tab and your globe in another, and watch your beam lan
 **If your site's code is in a folder on your computer,** you can paste this into an AI that works there (Claude Code, Cursor or Codex) instead:
 
 ```
-Put github.com/gtmcknight/every-visit on my Cloudflare account for my site, yoursite.com, and add its script tag to every page.
+Put github.com/gtmcknight/beamsite on my Cloudflare account for my site, yoursite.com, and add its script tag to every page.
 ```
 
 ## If the globe stays empty

@@ -1,5 +1,5 @@
 {
-  "name": "every-visit",
+  "name": "beamsite",
   "version": "1.0.0",
   "private": true,
   "description": "Every visit to your site, live, as a beam on a globe on the Las Vegas Sphere. One Worker on Cloudflare and one script tag.",

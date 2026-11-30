@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "every-visit",
+  "name": "beamsite",
   "main": "src/index.js",
   "compatibility_date": "2026-10-20",
   // the globe (public/), with the Worker first for its API

@@ -1,4 +1,4 @@
-// Every visit: a Worker that counts your site's page views (from one script tag on it) and serves a live globe of them.
+// Beamsite: a Worker that counts your site's page views (from one script tag on it) and serves a live globe of them.
 //
 //   POST /api/hit    a page view, from hit.js on your site (only from SITE_URL's site, and any in ALLOWED_ORIGINS)
 //   GET  /api/live   the globe's socket: the room's views as they come
