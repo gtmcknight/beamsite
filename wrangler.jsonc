@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "every-visit",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-20",
+  // the globe (public/), with the Worker first for its API
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"], "html_handling": "auto-trailing-slash" },
+  // the room every view goes through (src/room.js): one, with its own small database
+  "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "vars": {
+    // your site, as the page names it and links to it
+    "SITE_NAME": "example.com",
+    "SITE_URL": "https://example.com",
+    // the pages allowed to report views (your site's address; more than one: separate them with spaces)
+    "ALLOWED_ORIGINS": "https://example.com",
+    // where every beam starts (you, or your site's home), in degrees
+    "HOME_LAT": "40.68",
+    "HOME_LON": "-73.94",
+    // when "today" starts (an IANA time zone)
+    "TIME_ZONE": "America/New_York"
+  },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,11 @@
+# What never changes is kept a year: three.js (its version is in its name; a new one gets a new name) and the flags.
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+/flags/*
+  Cache-Control: public, max-age=31536000, immutable
+# The photos and the coastlines: fresh for an hour, then used straight away while the browser checks for a newer one in the
+# background, for a week. (A changed photo or sheet reaches a returning visitor on their next visit after that.)
+/plates/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+/coast.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800

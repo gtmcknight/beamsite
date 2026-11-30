@@ -1,0 +1,24 @@
+{
+  "name": "every-visit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Every visit to your site, live, as a beam on a globe on the Las Vegas Sphere. One Worker on Cloudflare and one script tag.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.168.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "SITE_NAME": { "description": "Your site's name, as the globe shows it (example.com)." },
+      "SITE_URL": { "description": "Your site's address, for the link under the globe." },
+      "ALLOWED_ORIGINS": { "description": "Your site's address again: only its pages can report views. Several: separate them with spaces." },
+      "HOME_LAT": { "description": "Where every beam starts: its latitude (40.68 is Brooklyn)." },
+      "HOME_LON": { "description": "And its longitude (-73.94 is Brooklyn)." },
+      "TIME_ZONE": { "description": "When today starts, as a time zone (America/New_York)." }
+    }
+  }
+}
