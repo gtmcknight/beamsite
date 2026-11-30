@@ -21,17 +21,13 @@ See it live on [taylor.fyi/live](https://taylor.fyi/live). (The picture above sh
 
 2. **Fill in the setup page:**
 
-   <img src="docs/setup.png" alt="Cloudflare's setup page: Git account, Project name, SITE_NAME, SITE_URL" width="480">
-
    - **Git account:** click **New GitHub connection** and allow it. Cloudflare keeps your own copy of Beamsite there.
-   - **Project name:** leave it as `beamsite`. It becomes your globe's address.
-   - **SITE_NAME:** your site's name, like `yoursite.com`.
+   - **Project name:** leave it as `beamsite` (if you already have something called beamsite, pick another name). It becomes your globe's address.
    - **SITE_URL:** your site's address, like `https://yoursite.com`. Only its pages are counted.
-   - **Everything below:** leave it. (It's where the beams start, and when "today" starts. See [Optional settings](#optional-settings).)
 
    Click **Deploy** and wait a minute or two.
 
-3. **Copy your globe's address** from the page Cloudflare shows next, like `beamsite.yourname.workers.dev`. To find it again later, go to the [Cloudflare dashboard](https://dash.cloudflare.com), then Workers & Pages, then beamsite.
+3. **Open your globe** from the page Cloudflare shows next, like `beamsite.yourname.workers.dev`. Wherever you open it from first becomes home: beams start there, and "today" starts at midnight there. To find the address again later, go to the [Cloudflare dashboard](https://dash.cloudflare.com), then Workers & Pages, then beamsite.
 
 4. **Add one line to every page of your site,** with your globe's address in it:
 
@@ -58,18 +54,19 @@ It follows [`skill.md`](skill.md): it signs in to Cloudflare (or asks you to, on
 
 ## If the globe stays empty
 
-- **It says "Not set up yet":** SITE_URL is still `example.com`. Change it as in [Optional settings](#optional-settings), then wait a couple of minutes.
+- **It says "Not set up yet":** SITE_URL is still `example.com`. Change it in `wrangler.jsonc` the way [Optional settings](#optional-settings) says, then wait a couple of minutes.
 - **SITE_URL doesn't match your site:** use the address your browser shows for your site. With or without `www.` both work.
 - **The line isn't on the page:** open your site, view the page source, and look for `hit.js`.
 - **You're blocking it:** some ad blockers block scripts like this one. Try another browser.
 
 ## Optional settings
 
-To change any setting later: on GitHub, open your copy of Beamsite, open the file `wrangler.jsonc`, click the pencil, change the value, and click **Commit changes**. Cloudflare puts the change online within a couple of minutes.
+To change any of these: on GitHub, open your copy of Beamsite, open the file `wrangler.jsonc`, click the pencil, add the line under `vars`, and click **Commit changes**. Cloudflare puts the change online within a couple of minutes.
 
-- `HOME_LAT`, `HOME_LON`: where every beam starts. It's Brooklyn unless you change it. To find a place's numbers in Google Maps, right-click it and click the numbers at the top of the menu to copy them.
-- `TIME_ZONE`: when "today" starts, like `Europe/London`. The default is `America/New_York`.
-- `ALLOWED_ORIGINS`: more sites that should count, if you have several. Add it under `vars`, like `"ALLOWED_ORIGINS": "https://one.com https://two.com"`.
+- `"SITE_NAME": "My site"`: the name the globe shows. Without it, it shows your site's address, like yoursite.com.
+- `"HOME_LAT": "51.5", "HOME_LON": "-0.13"`: where every beam starts. Without them, it's wherever your globe was first opened. To find a place's numbers in Google Maps, right-click it and click the numbers at the top of the menu.
+- `"TIME_ZONE": "Europe/London"`: when "today" starts. Without it, it's the time zone of wherever your globe was first opened.
+- `"ALLOWED_ORIGINS": "https://one.com https://two.com"`: more sites that should count.
 
 ## What's on it
 

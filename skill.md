@@ -22,13 +22,9 @@ You're putting [Beamsite](https://github.com/gtmcknight/beamsite) on your user's
    npm install
    ```
 
-3. **Set their site** in `wrangler.jsonc`, under `vars`:
-   - `SITE_NAME`: the site's name, like `yoursite.com`.
-   - `SITE_URL`: the site's address, like `https://yoursite.com`. Only pages on this site, with or without `www.`, are counted.
-   - Optional:
-     - `HOME_LAT`, `HOME_LON`: where beams start, in degrees.
-     - `TIME_ZONE`: when "today" starts, like `Europe/London`.
-     - `ALLOWED_ORIGINS`: more sites that should count, separated by spaces. It isn't in `vars` by default, so add it.
+3. **Set their site** in `wrangler.jsonc`, under `vars`: `SITE_URL`, the site's address, like `https://yoursite.com`. Only pages on this site, with or without `www.`, are counted.
+   - **Where beams start, and when "today" starts,** is wherever the globe is first opened, so leave them out. If your user names a place to start from, add `"HOME_LAT"` and `"HOME_LON"` with its coordinates, and `"TIME_ZONE"` if they want another day. Each value must be a non-empty string.
+   - **Optional:** `"SITE_NAME"` (the name the globe shows; otherwise the site's address) and `"ALLOWED_ORIGINS"` (more sites that should count, separated by spaces).
 
 4. **Deploy.**
    - **First, make sure the name is free:** run `npx wrangler deployments list --name beamsite`. If that lists deployments of a Worker your user didn't make with Beamsite, change `name` in `wrangler.jsonc` (like `beamsite-2`), so you don't overwrite it.
@@ -37,6 +33,7 @@ You're putting [Beamsite](https://github.com/gtmcknight/beamsite) on your user's
    - **Note the address it prints,** like `https://beamsite.NAME.workers.dev`. That's their globe.
 
 5. **Check it:** `curl -s https://beamsite.NAME.workers.dev/api/config` should show their site and `"setup":false`.
+   - **Don't open the globe in a browser yourself.** The first browser to open it sets where beams start. Leave that to your user.
 
 6. **Add one line to every page of their site,** just before `</body>`:
    ```html
@@ -54,7 +51,7 @@ You're putting [Beamsite](https://github.com/gtmcknight/beamsite) on your user's
      - A plain HTML site: just before `</body>` in each page, or in the shared footer.
 
 7. **Tell your user:**
-   - **Their globe's address.** Ask them to open their site in another tab, then watch their beam land on the globe, with "You" on it.
+   - **Their globe's address.** Ask them to open it first (wherever they open it from becomes home, where beams start), then open their site in another tab and watch their beam land, with "You" on it.
    - **What it keeps:** each visit's city and country and the first part of the page's path, for a day. Visitors' internet addresses are used only in memory, briefly, to tell reloads and their own beam apart. No cookies.
    - **Keep the `beamsite` folder.** To change a setting later, edit `wrangler.jsonc` there and run `npx wrangler deploy` again.
 

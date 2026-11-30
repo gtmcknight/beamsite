@@ -35,7 +35,7 @@ function texture(u, set, flip = true) {
 function letGo(t) { t.onUpdate = null; t.image?.close?.(); }
 const STREAM = P.has('stream'), DEMO = LOCAL && P.has('demo'), RAW = LOCAL && P.has('raw'); // (made-up views only ever on this machine)
 if (STREAM) document.documentElement.classList.add('stream');
-const HOME = CFG.home || [40.68, -73.94]; // every beam starts here (HOME_LAT and HOME_LON; Brooklyn, if they're unset)
+const HOME = CFG.home || [40.68, -73.94]; // every beam starts here: HOME_LAT and HOME_LON, or wherever the globe was first opened (Brooklyn till then)
 const VEGAS = [36.1147, -115.1728];
 const R = 1.006; // the drawn dome, a hair over the fitted outline so none of the photo's own picture shows at the rim
 const CUT = -0.24; // the screen stops this far below the dome's centre (radius 1); the building's base is under it

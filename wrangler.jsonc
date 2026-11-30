@@ -9,16 +9,14 @@
   "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
   "vars": {
-    // your site: its name, as the page shows it, and its address (only its pages can report views)
-    "SITE_NAME": "example.com",
-    "SITE_URL": "https://example.com",
-    // (more sites that should count, if any: add "ALLOWED_ORIGINS": "https://one.com https://two.com" here. It isn't
-    // listed by default, because Cloudflare's setup page won't take an empty setting)
-    // where every beam starts (you, or your site's home), in degrees
-    "HOME_LAT": "40.68",
-    "HOME_LON": "-73.94",
-    // when "today" starts (an IANA time zone)
-    "TIME_ZONE": "America/New_York"
+    // your site's address: only its pages are counted, and the globe links to it
+    "SITE_URL": "https://example.com"
+    // Optional (add any of these here, never empty: Cloudflare's setup page won't take an empty setting):
+    //   "SITE_NAME": "My site"             the name the globe shows (else your site's address, like yoursite.com)
+    //   "HOME_LAT": "40.68", "HOME_LON": "-73.94"   where every beam starts (else wherever the globe was first opened)
+    //   "TIME_ZONE": "Europe/London"      when "today" starts (else the time zone of wherever the globe was first opened)
+    //   "ALLOWED_ORIGINS": "https://one.com https://two.com"   more sites that should count
   },
+
   "observability": { "enabled": true }
 }

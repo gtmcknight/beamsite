@@ -24,7 +24,7 @@ const BURST = 30; // the most views one address can report in a minute (more are
 export class Room extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
-    this.zone = env.TIME_ZONE || 'UTC'; // ("today" starts at midnight here)
+    this.pinnedZone = env.TIME_ZONE || '';
     this.burst = new Map();
     this.sql = ctx.storage.sql;
     this.sql.exec('CREATE TABLE IF NOT EXISTS views (t INTEGER NOT NULL, lat REAL, lon REAL, city TEXT, cc TEXT, page TEXT)');
@@ -34,6 +34,11 @@ export class Room extends DurableObject {
     // (today's count and countries, kept as one row so a room that wakes doesn't count the day's views again: on the
     // free plan, reading every row of the day each time it woke would use up its reads)
     this.sql.exec('CREATE TABLE IF NOT EXISTS today (day INTEGER NOT NULL, n INTEGER NOT NULL, cc TEXT NOT NULL)');
+    // (home: where the beams start and whose midnight starts "today". Unless HOME_LAT, HOME_LON or TIME_ZONE say, it's
+    // wherever the globe was first opened, or the site first visited: the owner, nearly always, checking it works)
+    this.sql.exec('CREATE TABLE IF NOT EXISTS home (lat REAL NOT NULL, lon REAL NOT NULL, city TEXT, zone TEXT)');
+    this.home = this.sql.exec('SELECT lat, lon, city, zone FROM home').toArray()[0] || null;
+    this.zone = this.pinnedZone || this.home?.zone || 'UTC'; // ("today" starts at midnight here)
     this.salt = this.sql.exec('SELECT v FROM salt').toArray()[0]?.v;
     if (!this.salt) { this.salt = crypto.randomUUID(); this.sql.exec('INSERT INTO salt VALUES (?)', this.salt); }
     this.out = [];
@@ -41,6 +46,15 @@ export class Room extends DurableObject {
     this.mine = []; // [t, hash, n] of the last two minutes' views (n: which of the day's views it was)
     this.seen = new Map();
   }
+
+  // the first place anyone opens the globe or visits the site from becomes home (once, and only from a real place)
+  claim(g) {
+    if (this.home || !g || !Number.isFinite(g.lat) || !Number.isFinite(g.lon)) return;
+    this.home = { lat: g.lat, lon: g.lon, city: String(g.city || '').slice(0, 40), zone: String(g.zone || '').slice(0, 60) };
+    this.sql.exec('INSERT INTO home VALUES (?, ?, ?, ?)', this.home.lat, this.home.lon, this.home.city, this.home.zone);
+    if (!this.pinnedZone && this.home.zone && validZone(this.home.zone)) { this.zone = this.home.zone; this.day = undefined; }
+  }
+  homeOf() { return this.home; }
 
   // a visitor's address, hashed with the salt: the same person gets the same one, and it can't be turned back
   async tag(who) {
@@ -54,6 +68,7 @@ export class Room extends DurableObject {
   async fetch(req) {
     if (req.headers.get('upgrade') !== 'websocket') return new Response('expected a websocket', { status: 426 });
     const lite = new URL(req.url).searchParams.has('lite');
+    try { this.claim(JSON.parse(req.headers.get('x-geo') || 'null')); } catch { /* none */ }
     const me = lite ? '' : await this.tag(req.headers.get('cf-connecting-ip') || '');
     const { 0: client, 1: server } = new WebSocketPair();
     this.ctx.acceptWebSocket(server);
@@ -67,6 +82,7 @@ export class Room extends DurableObject {
     const now = Date.now();
     const b = this.burst.get(v.who); if (!b || now - b[1] > 60000) this.burst.set(v.who, [1, now]); else if (++b[0] > BURST) return;
     if (this.burst.size > 4000) for (const [k, [, t]] of this.burst) if (now - t > 60000) this.burst.delete(k);
+    this.claim({ lat: v.lat, lon: v.lon, city: v.city, zone: v.zone });
     const again = `${v.who} ${v.page.split('/')[0]}`; // (one view per part of the site, whichever of its pages)
     if (now - (this.seen.get(again) || 0) < AGAIN) return;
     this.seen.set(again, now);
@@ -142,6 +158,9 @@ export class Room extends DurableObject {
   webSocketClose(ws, code) { try { ws.close(code === 1005 ? 1000 : code, 'bye'); } catch { /* closed */ } }
   webSocketError() {}
 }
+
+// (a time zone the clock can use)
+function validZone(z) { try { new Intl.DateTimeFormat('en-US', { timeZone: z }); return true; } catch { return false; } }
 
 // midnight in your time zone, as a time (looked up once a minute)
 let dayCache = [0, 0];

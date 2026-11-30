@@ -13,20 +13,8 @@
   },
   "cloudflare": {
     "bindings": {
-      "SITE_NAME": {
-        "description": "Your site's name, as the globe shows it. Like yoursite.com"
-      },
       "SITE_URL": {
-        "description": "Your site's address. Only its pages are counted, and the globe links to it. Like https://yoursite.com"
-      },
-      "HOME_LAT": {
-        "description": "Where every beam starts, north to south. Leave it for Brooklyn, or put your own (Google Maps: right-click a place)."
-      },
-      "HOME_LON": {
-        "description": "And east to west. Leave it for Brooklyn."
-      },
-      "TIME_ZONE": {
-        "description": "When today starts. Leave it, or put yours, like Europe/London"
+        "description": "Your site's address, like https://yoursite.com. Only its pages are counted."
       }
     }
   }
