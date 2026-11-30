@@ -12,8 +12,8 @@
     // your site: its name, as the page shows it, and its address (only its pages can report views)
     "SITE_NAME": "example.com",
     "SITE_URL": "https://example.com",
-    // more sites allowed to report views, if any (their addresses, with spaces between)
-    "ALLOWED_ORIGINS": "",
+    // (more sites that should count, if any: add "ALLOWED_ORIGINS": "https://one.com https://two.com" here. It isn't
+    // listed by default, because Cloudflare's setup page won't take an empty setting)
     // where every beam starts (you, or your site's home), in degrees
     "HOME_LAT": "40.68",
     "HOME_LON": "-73.94",

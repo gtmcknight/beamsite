@@ -69,7 +69,7 @@ To change any setting later: on GitHub, open your copy of Beamsite, open the fil
 
 - `HOME_LAT`, `HOME_LON`: where every beam starts. It's Brooklyn unless you change it. To find a place's numbers in Google Maps, right-click it and click the numbers at the top of the menu to copy them.
 - `TIME_ZONE`: when "today" starts, like `Europe/London`. The default is `America/New_York`.
-- `ALLOWED_ORIGINS`: more sites that should count, if you have several (their addresses, with spaces between).
+- `ALLOWED_ORIGINS`: more sites that should count, if you have several. Add it under `vars`, like `"ALLOWED_ORIGINS": "https://one.com https://two.com"`.
 
 ## What's on it
 

@@ -28,7 +28,7 @@ You're putting [Beamsite](https://github.com/gtmcknight/beamsite) on your user's
    - Optional:
      - `HOME_LAT`, `HOME_LON`: where beams start, in degrees.
      - `TIME_ZONE`: when "today" starts, like `Europe/London`.
-     - `ALLOWED_ORIGINS`: more sites that should count, separated by spaces.
+     - `ALLOWED_ORIGINS`: more sites that should count, separated by spaces. It isn't in `vars` by default, so add it.
 
 4. **Deploy.**
    - **First, make sure the name is free:** run `npx wrangler deployments list --name beamsite`. If that lists deployments of a Worker your user didn't make with Beamsite, change `name` in `wrangler.jsonc` (like `beamsite-2`), so you don't overwrite it.
