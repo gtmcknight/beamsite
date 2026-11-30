@@ -55,6 +55,12 @@ body{font-family:var(--sans)}
 #cta button{font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer}
 #cta button:hover{text-decoration:underline}
 .stream #cta button{display:none}
+/* (and one line under it: how to put this on your own site) */
+#own{margin:8px 0 0;font-size:22px;line-height:1.3;color:var(--dim)}
+#own a{color:var(--ink);text-decoration:none}
+#own a:hover{text-decoration:underline}
+#own a:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:2px}
+.stream #own{display:none}
 .tall #stage{width:1080px;height:1920px}
 .tall #top{height:96px;font-size:40px}
 .tall #top p{display:none}
@@ -64,7 +70,7 @@ body{font-family:var(--sans)}
 .tall #side{left:32px;right:32px;top:965px;height:923px}
 .tall #today{font-size:168px}
 .tall #side h1,.tall #list li{font-size:40px}
-.tall #countries,.tall #list li em,.tall #cta,.tall #list:empty:after{font-size:32px}
+.tall #countries,.tall #list li em,.tall #cta,.tall #own,.tall #list:empty:after{font-size:32px}
 .tall #list li{height:88px;line-height:88px}
 .tall #flags{left:32px;top:891px;width:1016px;height:42px}
 .tall #flags li{gap:16px;font-size:40px}
@@ -96,6 +102,7 @@ body{font-family:var(--sans)}
     <span id="countries"></span>
     <ol id="list" aria-label="Latest visits"></ol>
     <p id="cta"><a href="/" target="_blank">Open the site</a> and watch your beam land.</p>
+    <p id="own"><a href="https://github.com/gtmcknight/beamsite" target="_blank" rel="noopener">Put this on your site</a>, free.</p>
   </aside>
 </div>
 <script>

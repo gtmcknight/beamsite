@@ -977,8 +977,8 @@ function line(v) {
   trim();
 }
 // as many lines as the column holds, down to the line at its foot
-const side = document.getElementById('side'), cta = document.getElementById('cta');
-function rows() { const one = list.firstElementChild?.offsetHeight || (document.documentElement.classList.contains('tall') ? 88 : 64); return Math.max(1, Math.floor((side.clientHeight - list.offsetTop - cta.offsetHeight - 24) / one)); }
+const side = document.getElementById('side'), cta = document.getElementById('cta'), own = document.getElementById('own');
+function rows() { const one = list.firstElementChild?.offsetHeight || (document.documentElement.classList.contains('tall') ? 88 : 64); return Math.max(1, Math.floor((side.clientHeight - list.offsetTop - cta.offsetHeight - (own?.offsetHeight ? own.offsetHeight + 8 : 0) - 24) / one)); }
 function trim() { const n = rows(); while (list.children.length > n) list.lastChild.remove(); }
 addEventListener('resize', trim);
 // the day's countries along the foot of the shot, the most visits first. Each goes up as its beam lands, like the
