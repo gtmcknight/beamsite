@@ -2,7 +2,7 @@
 
 Every visit to your site, live: a beam out to each visitor's city, on a globe on the Las Vegas Sphere. Each visitor sees their own beam land, which of the day's visits they were, and a picture of it to share.
 
-It's free, and your site needs one line added.
+It's free, and your site needs one line added. **The easiest way in: [taylor.fyi/beamsite](https://taylor.fyi/beamsite)**, where you can copy one sentence to your AI, or follow the steps by hand.
 
 ![Beamsite, here with made-up sample visits](docs/screenshot.jpg)
 
@@ -48,11 +48,13 @@ See it live on [taylor.fyi/live](https://taylor.fyi/live). (The picture above sh
 
 Now open your site in one tab and your globe in another, and watch your beam land.
 
-**If your site's code is in a folder on your computer,** you can paste this into an AI that works there (Claude Code, Cursor or Codex) instead:
+**With an AI instead** (Claude Code, Cursor or Codex), paste this, with your site:
 
 ```
-Put github.com/gtmcknight/beamsite on my Cloudflare account for my site, yoursite.com, and add its script tag to every page.
+Read and follow taylor.fyi/beamsite/skill.md to put Beamsite on my site, yoursite.com.
 ```
+
+It follows [`skill.md`](skill.md): it signs in to Cloudflare (or asks you to, once), deploys your copy, and adds the line to your site or tells you where to paste it.
 
 ## If the globe stays empty
 
