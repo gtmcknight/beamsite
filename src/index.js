@@ -8,6 +8,7 @@
 //
 // Where a visitor is comes from Cloudflare (request.cf: their city, country and its coordinates), on every plan, with
 // no database of addresses and nothing sent anywhere else.
+import { isBot } from './bots.js';
 import { Room } from './room.js';
 
 export { Room };
@@ -57,6 +58,7 @@ async function hit(req, env, room) {
   try { path = String(JSON.parse(await req.text()).path || '/'); } catch { /* none said */ }
   // (the first part of the path only, and only plain characters: nothing anyone types into an address reaches the globe)
   const page = (path.split('/').filter(Boolean)[0] || 'home').replace(/[^\w.-]/g, '').slice(0, 40) || 'home';
+  if (isBot(req)) return new Response(null, { status: 204, headers: cors }); // (crawlers, link previews, data centers: src/bots.js)
   const g = geo(req);
   await room().view({ page, cc: g.cc, city: g.city, lat: g.lat, lon: g.lon, zone: g.zone, who: req.headers.get('cf-connecting-ip') || '' });
   return new Response(null, { status: 204, headers: cors });

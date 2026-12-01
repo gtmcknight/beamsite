@@ -73,6 +73,7 @@ To change any of these: on GitHub, open your copy of Beamsite, open the file `wr
 - A beam from your home to each visitor's city as they open a page, with the city's name.
 - A light where each visit of the last 24 hours came from, so the globe becomes a night map of your visitors.
 - The day's count, the countries with the most visits, and the latest visits with the page each opened.
+- Only people count. Crawlers, link previews and visits from cloud data centers (Google Cloud, AWS, Azure and the like) are left out.
 - Your own visit says **You**, on your screen only, with which of the day's visits you were and a **Share** button. It makes a picture of the globe with your beam on it, right in your browser.
 - Every hundredth visit takes over the whole dome.
 - The photos change with the sun in Las Vegas: day photos by day, night photos by night.
